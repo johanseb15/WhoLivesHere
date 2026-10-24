@@ -1,5 +1,6 @@
 import type { Home, Option, Points, Question } from './types'
 import { withApprovedArt } from './visualAssets'
+import { extraHomes } from './extraContent'
 
 type OptionInput = readonly [key: string, label: string, points: Points, explanation: string]
 
@@ -133,4 +134,4 @@ const authoredHomes: readonly Home[] = [
   },
 ]
 
-export const homes: readonly Home[] = withApprovedArt(authoredHomes)
+export const homes: readonly Home[] = [...withApprovedArt(authoredHomes), ...extraHomes]

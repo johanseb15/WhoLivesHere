@@ -22,17 +22,17 @@ const expectedAnswers = [
 ] as const
 
 describe('contenido aprobado', () => {
-  it('contiene cinco hogares, quince preguntas y cuarenta y cinco opciones', () => {
-    expect(homes.map((home) => home.id)).toEqual(['H01', 'H02', 'H03', 'H04', 'H05'])
-    expect(homes.flatMap((home) => home.questions)).toHaveLength(15)
-    expect(homes.flatMap((home) => home.questions.flatMap((question) => question.options))).toHaveLength(45)
+  it('contiene veinte hogares, sesenta preguntas y ciento ochenta opciones', () => {
+    expect(homes.map((home) => home.id)).toEqual(Array.from({ length: 20 }, (_, index) => `H${String(index + 1).padStart(2, '0')}`))
+    expect(homes.flatMap((home) => home.questions)).toHaveLength(60)
+    expect(homes.flatMap((home) => home.questions.flatMap((question) => question.options))).toHaveLength(180)
   })
 
   it('mantiene los tipos, identificadores y la distribución 2/1/0', () => {
     const optionIds = new Set<string>()
     for (const home of homes) {
       expect(home.questions.map((question) => question.kind)).toEqual(['concreta', 'interpretativa', 'sorpresa'])
-      expect(home.imageSrc).toBe(`/assets/${home.id.toLowerCase()}/home.jpg`)
+      expect(home.imageSrc).toBe(home.id <= 'H05' ? `/assets/${home.id.toLowerCase()}/home.jpg` : `/homes/${home.id.toLowerCase()}.svg`)
       expect(home.imageAlt.trim().length).toBeGreaterThan(20)
       expect(home.imageAlt.toLowerCase()).not.toContain(home.profileName.toLowerCase())
       for (const question of home.questions) {
@@ -46,7 +46,7 @@ describe('contenido aprobado', () => {
         }
       }
     }
-    expect(optionIds.size).toBe(45)
+    expect(optionIds.size).toBe(180)
   })
 
   it.each(expectedAnswers)('%s conserva la respuesta exacta y la alternativa plausible', (questionId, exact, plausible) => {
@@ -57,7 +57,7 @@ describe('contenido aprobado', () => {
 
   it('sirve cinco fotografias JPG y cinco retratos de revelacion', () => {
     const portraitFiles = ['character-reveal.png', 'character-reveal.jpg', 'character-reveal.png', 'character-reveal.jpg', 'character-reveal.png']
-    for (const [index, home] of homes.entries()) {
+    for (const [index, home] of homes.slice(0, 5).entries()) {
       const file = resolve('public', home.imageSrc.slice(1))
       expect(existsSync(file), home.id + ' necesita fotografia').toBe(true)
       const jpg = readFileSync(file)
