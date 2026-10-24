@@ -37,6 +37,16 @@ test('la partida de 20 hogares conserva lectura y progreso a 320 px', async ({ p
       })
       expect(emptyHeight, 'espacio vacío alrededor de la escena en revelación').toBeLessThan(30)
     }
+    if ([0, 5, 19].includes(homeIndex)) {
+      const toggle = page.getByRole('button', { name: 'Revisar escena ampliada' })
+      await toggle.focus()
+      await page.keyboard.press('Enter')
+      await expect(page.getByRole('button', { name: 'Ocultar escena ampliada' })).toHaveAttribute('aria-expanded', 'true')
+      await expect.poll(() => page.locator('.primary-scene.scene-expanded .scene img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+      expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth)).toBeLessThanOrEqual(1)
+      await page.keyboard.press('Space')
+      await expect(page.getByRole('button', { name: 'Revisar escena ampliada' })).toHaveAttribute('aria-expanded', 'false')
+    }
     expect(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth)).toBeLessThanOrEqual(1)
     await page.getByRole('button', { name: homeIndex === 19 ? 'Ver resultado final' : 'Siguiente hogar' }).click()
   }

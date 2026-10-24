@@ -133,6 +133,12 @@ h1:focus-visible, h2:focus-visible { outline: none; }
 .reveal-stage--scene .reveal-stage__glow { display: none; }
 .reveal-stage--scene .reveal-portrait { display: block; height: auto; }
 .reveal-stage--scene .reveal-portrait img { width: 100%; height: auto; filter: none; animation: none; }
+.reveal-scene-toggle { min-height: 44px; margin: 14px 2px 0; }
+.reveal-scene-toggle:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.primary-scene[hidden] { display: none; }
+.primary-scene.scene-expanded { width: 100%; margin-top: 10px; }
+.primary-scene.scene-expanded .scene { width: 100%; }
+.primary-scene.scene-expanded .scene > img { max-height: min(78svh, 720px); object-fit: contain; }
 .reveal-identity { min-width: 0; position: relative; z-index: 2; }
 .reveal-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 7px 0 12px; }
 .reveal-identity h2 { margin: 0; color: #fff; font-size: clamp(49px, 5.4vw, 76px); letter-spacing: -.035em; text-shadow: 0 3px 22px rgba(8, 13, 34, .4); }

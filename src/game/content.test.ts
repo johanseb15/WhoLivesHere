@@ -28,6 +28,14 @@ describe('contenido aprobado', () => {
     expect(homes.flatMap((home) => home.questions.flatMap((question) => question.options))).toHaveLength(180)
   })
 
+  it('conserva el orden editorial de main en las respuestas H01–H05', () => {
+    for (const home of homes.slice(0, 5)) {
+      for (const question of home.questions) {
+        expect(question.options.map((option) => option.points)).toEqual([2, 1, 0])
+      }
+    }
+  })
+
   it('mantiene los tipos, identificadores y la distribución 2/1/0', () => {
     const optionIds = new Set<string>()
     for (const home of homes) {

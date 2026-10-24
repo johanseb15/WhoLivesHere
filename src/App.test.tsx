@@ -222,6 +222,9 @@ describe('partida jugable', () => {
       }
       await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('heading', { name: homes[homeIndex].profileName })))
       await user.tab()
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Revisar escena ampliada' }))
+      await user.tab()
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: homeIndex === homes.length - 1 ? 'Ver resultado final' : 'Siguiente hogar' }))
       await user.keyboard('{Enter}')
     }
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Resultado final' })))

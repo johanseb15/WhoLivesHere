@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import type { AnswerMap, Home } from '../game/types'
 import { gradeAnswer, scoreHome } from '../game/scoring'
 import RevealPortrait from './RevealPortrait'
+import Scene from './Scene'
 
 interface RevealViewProps {
   home: Home
@@ -12,6 +14,8 @@ interface RevealViewProps {
 
 export default function RevealView({ home, answers, homes, isLast, onNext }: RevealViewProps) {
   const roundScore = scoreHome(homes, answers, home.id)
+  const [sceneExpanded, setSceneExpanded] = useState(false)
+  const expandedSceneId = `reveal-scene-${home.id.toLowerCase()}`
 
   return (
     <section className="reveal-panel" aria-labelledby="reveal-heading">
@@ -32,6 +36,14 @@ export default function RevealView({ home, answers, homes, isLast, onNext }: Rev
           <p className="profile-quote">“{home.profile}”</p>
         </div>
       </section>
+      <button className="reveal-scene-toggle button-quiet" type="button"
+        aria-expanded={sceneExpanded} aria-controls={expandedSceneId}
+        onClick={() => setSceneExpanded((expanded) => !expanded)}>
+        {sceneExpanded ? 'Ocultar escena ampliada' : 'Revisar escena ampliada'}
+      </button>
+      <div id={expandedSceneId} className={`primary-scene${sceneExpanded ? ' scene-expanded' : ''}`} hidden={!sceneExpanded}>
+        {sceneExpanded && <Scene src={home.imageSrc} alt={home.imageAlt} title={home.title} />}
+      </div>
       <p className="reveal-copy">{home.reveal}</p>
       <ol className="answer-review">
         {home.questions.map((question) => {

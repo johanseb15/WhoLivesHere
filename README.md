@@ -26,6 +26,8 @@ Para activarlo, en GitHub abrí **Settings → Pages → Build and deployment �
 
 Cada hogar muestra una ilustración que permanece visible mientras se responde. Elegí una de las tres opciones de cada pregunta; la selección avanza a la siguiente sin mostrar puntos. Después de la tercera, la revelación explica el perfil y la puntuación sobre 6. Seguí hasta el resultado sobre 120 y usá **Nueva partida** para empezar otra vez. No hay cronómetro, cuentas ni guardado de partidas. H01–H05 conservan sus fotos y retratos aprobados; H06–H20 muestran su escena SVG también en la revelación mientras sus retratos siguen pendientes de aprobación artística.
 
+Durante cada revelación, **Revisar escena ampliada** muestra la vivienda a todo el ancho disponible; el mismo botón permite ocultarla. Funciona con Enter y Espacio y permite ampliar aún más la imagen mediante el control de la escena.
+
 Los botones admiten teclado: Tab para desplazarse y Enter o Espacio para activar. Tras cada cambio de pregunta o pantalla, el foco se mueve al encabezado nuevo. Las escenas tienen texto alternativo descriptivo.
 
 ## Verificación reproducible
