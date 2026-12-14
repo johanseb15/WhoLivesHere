@@ -296,6 +296,7 @@ h1:focus-visible, h2:focus-visible { outline: none; }
   .app-shell { padding-inline: 11px; }
   .brand { font-size: 23px; }
   .edition { letter-spacing: .07em; }
+  .start-copy h1 { font-size: 35px; }
   .question-panel { padding-inline: 10px; }
   .option { font-size: 16px; }
   .mystery-card__seal { width: 50px; height: 50px; }
